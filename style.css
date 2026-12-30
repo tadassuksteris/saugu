@@ -17,7 +17,9 @@ h1, h2, p { margin: 0; text-wrap: pretty; }
 .top, .contact { background: var(--navy); color: var(--on-navy); }
 .top a, .contact a { color: var(--on-navy); }
 .bar { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
-.brand { font-size: 20px; font-weight: 700; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; }
+/* On phones the arch sits small beside the name instead of standing large in the band. */
+.mark { display: none; width: 27px; height: 24px; fill: var(--yellow); }
 .bar a { padding: 10px 0; }
 .intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: end; }
 .intro > div { padding: 40px 0 56px; }
@@ -42,8 +44,9 @@ main.wrap { padding-top: 32px; padding-bottom: 64px; display: grid; gap: 16px; }
 
 @media (max-width: 680px) {
   .intro { grid-template-columns: 1fr; }
-  .intro > div { padding: 20px 0 0; }
-  .arch { width: 132px; justify-self: end; }
+  .intro > div { padding: 16px 0 36px; }
+  .arch { display: none; }
+  .mark { display: block; }
   .topic { grid-template-columns: 1fr; padding: 24px 20px; }
   main.wrap { padding: 12px 12px 32px; gap: 12px; }
 }
